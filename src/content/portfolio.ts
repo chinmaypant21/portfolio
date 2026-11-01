@@ -10,7 +10,7 @@ export const profile = {
   tagline:
     "Software Engineer and Cybersecurity enthusiast, based in the Silicon Valhalla, where the startups are many and the daylight is not. I love working at the intersection of software, security, and AI.",
   location: "Stockholm, Sweden",
-  availability: "Looking for something exciting to contribute to; internships or part-time opportunities",
+  availability: "Looking for something exciting to contribute to :)",
 
   email: "chinmaypant21@gmail.com",
   phone: "+46 72-770 16 02",
