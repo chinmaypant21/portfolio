@@ -156,7 +156,10 @@ export const education: Degree[] = [
     school: "KTH Royal Institute of Technology",
     degree: "MSc Cybersecurity",
     period: "Aug 2026 — Jun 2028 (expected)",
-    details: ["Courses include Ethical Hacking (EN2720) and Cyber Threat Modelling (EP2791, in progress)."],
+    details: [
+      "Courses: Ethical Hacking (EN2720) and Cybersecurity Overview (DD2391).",
+      "In progress: Cyber Threat Modelling (EP2791) and Cybersecurity in a Socio-Technical Context (DD2510).",
+    ],
   },
   {
     school: "University of Delhi",
