@@ -33,6 +33,12 @@ export type Work = {
   summary: string;
   /** Short supporting points shown as a list. Inline. */
   highlights?: string[];
+  /** Longer details for bigger projects. All text is inline. */
+  details?: {
+    intro?: string;
+    groups: { heading: string; items: string[] }[];
+    outro?: string;
+  };
   tags: string[];
   year: string;
   kind: "Research" | "Engineering" | "Tooling" | "Supply chain" | "CTF / Lab";
@@ -63,6 +69,52 @@ export const securityWork: Work[] = [
     kind: "Tooling",
     ongoing: true,
     links: [{ label: "Repository", href: "https://github.com/chinmaypant21/actionlens" }],
+  },
+  {
+    title: "Threat modelling an AI sales-agent platform",
+    project: "KTH, EP2791 · individual project",
+    summary:
+      "A quantitative cyber risk assessment of a fictional B2B SaaS company whose AI agent holds OAuth access to customers' CRM, email and calendars. It spans AI agents, cloud, supply chain, APIs, identity and insider threats, and ranks defences by the risk they remove per euro.",
+    details: {
+      intro:
+        "AI agents are being given direct access to business systems. This project asks what that costs when it goes wrong, and which defences are worth paying for. The company is fictional; the attacks are modelled on real incidents such as the 2025 Salesloft Drift breach.",
+      groups: [
+        {
+          heading: "Attack scenarios",
+          items: [
+            "**AI agents:** direct prompt injection through the chat widget, indirect injection through inbound email, and LLM cost abuse",
+            "**Cloud and software supply chain:** phished developers and poisoned CI/CD dependencies, leading to cloud keys and customers' OAuth tokens",
+            "**API and multi-tenant isolation:** broken object-level authorisation and cross-customer data access",
+            "**Insider and third party:** abuse of support impersonation by outsourced staff",
+            "**Availability:** ransomware and platform outage",
+          ],
+        },
+        {
+          heading: "Approach",
+          items: [
+            "System model with data flow diagrams and trust zones (22 components, 37 data flows, 6 zones)",
+            "Attacker profiles based on threat intelligence, with attack and defence graphs mapped to MITRE ATT&CK and CWE",
+            "Monte Carlo simulation of attacker cost, probability of success and annual loss, using Yacraf",
+            "Defence packages compared on return on investment: CI/CD hardening, token protection, AI agent guardrails and support access controls",
+          ],
+        },
+      ],
+      outro:
+        "**First result:** security keys more than triple the modelled attacker's cost, from about €8k to €27k, but cut the risk by only about 4%, because the attacker's budget still covers it. A single control isn't enough.",
+    },
+    tags: [
+      "AI agent security",
+      "Threat modelling",
+      "Cloud and IAM",
+      "CI/CD and supply chain",
+      "API security",
+      "Identity and OAuth",
+      "Insider risk",
+      "Quantitative risk",
+    ],
+    year: "2026",
+    kind: "Research",
+    ongoing: true,
   },
   {
     title: "Improving endpoint discovery in OWASP Noir",

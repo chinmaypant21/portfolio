@@ -15,7 +15,9 @@ export function WorkCard({
   work: Work;
   className?: string | undefined;
 }) {
-  const hasDetails = Boolean(work.highlights?.length || work.links?.length);
+  const hasDetails = Boolean(
+    work.highlights?.length || work.details || work.links?.length,
+  );
 
   return (
     <details
@@ -82,6 +84,25 @@ export function WorkCard({
                 </li>
               ))}
             </ul>
+          ) : null}
+
+          {work.details ? (
+            <div className="max-w-2xl space-y-6 text-sm leading-relaxed text-muted-foreground">
+              {work.details.intro ? <p>{renderInline(work.details.intro)}</p> : null}
+              {work.details.groups.map((group) => (
+                <div key={group.heading}>
+                  <h4 className="label-mono mb-3 text-foreground">{group.heading}</h4>
+                  <ul className="space-y-2">
+                    {group.items.map((item) => (
+                      <li key={item} className="bullet">
+                        {renderInline(item)}
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              ))}
+              {work.details.outro ? <p>{renderInline(work.details.outro)}</p> : null}
+            </div>
           ) : null}
 
           {work.links?.length ? (
