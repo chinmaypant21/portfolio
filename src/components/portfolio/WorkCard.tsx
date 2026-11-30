@@ -101,7 +101,6 @@ export function WorkCard({
                   </ul>
                 </div>
               ))}
-              {work.details.outro ? <p>{renderInline(work.details.outro)}</p> : null}
             </div>
           ) : null}
 

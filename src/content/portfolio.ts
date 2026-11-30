@@ -37,7 +37,6 @@ export type Work = {
   details?: {
     intro?: string;
     groups: { heading: string; items: string[] }[];
-    outro?: string;
   };
   tags: string[];
   year: string;
@@ -99,8 +98,6 @@ export const securityWork: Work[] = [
           ],
         },
       ],
-      outro:
-        "**First result:** security keys more than triple the modelled attacker's cost, from about €8k to €27k, but cut the risk by only about 4%, because the attacker's budget still covers it. A single control isn't enough.",
     },
     tags: [
       "AI agent security",
@@ -209,7 +206,7 @@ export const education: Degree[] = [
     degree: "MSc Cybersecurity",
     period: "Aug 2026 — Jun 2028 (expected)",
     details: [
-      "Courses: Ethical Hacking (EN2720) and Cybersecurity Overview (DD2391).",
+      "Completed courses: Ethical Hacking (EN2720) and Cybersecurity Overview (DD2391).",
       "In progress: Cyber Threat Modelling (EP2791) and Cybersecurity in a Socio-Technical Context (DD2510).",
     ],
   },
