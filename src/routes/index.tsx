@@ -9,6 +9,7 @@ import { linkTarget, renderInline } from "@/lib/inline";
 import {
   community,
   credentials,
+  education,
   engineering,
   notes,
   profile,
@@ -42,6 +43,7 @@ const SHOW_NOTES = false;
 const nav = [
   { label: "Work", href: "#work" },
   { label: "Engineering", href: "#engineering" },
+  { label: "Education", href: "#education" },
   { label: "Research", href: "#research" },
   ...(SHOW_NOTES ? [{ label: "Notes", href: "#notes" }] : []),
   { label: "Certifications", href: "#credentials" },
@@ -137,8 +139,37 @@ function Index() {
         </Section>
 
         <Section
-          id="research"
+          id="education"
           index="03"
+          title="Education"
+          lead="Degrees and coursework."
+        >
+          <ul className="divide-y divide-border">
+            {education.map((item) => (
+              <li key={item.school} className="py-6 first:pt-0">
+                <div className="flex flex-wrap items-baseline justify-between gap-3">
+                  <h3 className="text-lg font-medium">
+                    {item.degree}
+                    <span className="text-muted-foreground"> · {item.school}</span>
+                  </h3>
+                  <span className="label-mono">{item.period}</span>
+                </div>
+                {item.details.map((detail) => (
+                  <p
+                    key={detail}
+                    className="mt-3 max-w-2xl text-sm leading-relaxed text-muted-foreground"
+                  >
+                    {detail}
+                  </p>
+                ))}
+              </li>
+            ))}
+          </ul>
+        </Section>
+
+        <Section
+          id="research"
+          index="04"
           title="Research"
           lead="Publications and preprints"
         >
@@ -178,7 +209,7 @@ function Index() {
         {SHOW_NOTES ? (
           <Section
             id="notes"
-            index="04"
+            index="05"
             title="Security notes"
             lead="Write-ups and working notes from things I read, break, or rebuild."
           >
@@ -192,7 +223,7 @@ function Index() {
 
         <Section
           id="credentials"
-          index="04"
+          index="05"
           title="Certifications"
           lead="Certifications and programmes."
         >
@@ -214,7 +245,7 @@ function Index() {
 
         <Section
           id="community"
-          index="05"
+          index="06"
           title="Community & Open Source"
           lead="Hackathons, mentoring, volunteering, and open-source involvement."
         >

@@ -44,7 +44,7 @@ export type Work = {
 };
 
 const NOIR = "https://github.com/owasp-noir/noir";
-const OSHP = "https://github.com/OWASP/www-project-secure-headers";
+const OSHP = "https://github.com/OWASP/secure-headers-project";
 
 export const securityWork: Work[] = [
   {
@@ -72,7 +72,7 @@ export const securityWork: Work[] = [
       "Noir now detects headers and cookies read through constants, such as webhook signature headers, in Next.js, Express, Koa and Hono apps. Previously these inputs were missed entirely.",
       "Next.js Server Actions are now reported as their own endpoint type, and form-data bodies list each field.",
       "Found and reported four gaps in Noir's Next.js analysis, and added regression tests that keep commented-out code out of scan results.",
-      "Documented 10 GitHub Action inputs that had no documentation",
+      "Documented 10 previously undocumented GitHub Action inputs.",
       "Built Noir's npm release pipeline, secured against supply-chain attacks. It publishes through Trusted Publishing with signed provenance, and pins each binary's SHA-256 so installs refuse a tampered download.",
     ],
     tags: ["Attack surface", "Static analysis", "Supply chain", "Next.js"],
@@ -123,9 +123,10 @@ export const engineering: Role[] = [
     company: "Gamezop",
     title: "Software Engineer",
     period: "Aug 2024 — Nov 2025",
+    summary: "AdTech. Instant-access digital platforms serving 45M monthly active users.",
     highlights: [
       "Built a custom Next.js UI library that parsed and rendered Payload CMS rich text, with sanitization during serialization to mitigate XSS.",
-      "Engineered a modular analytics SDK processing 100M+ events monthly across 5+ products.",
+      "Engineered a modular analytics SDK processing 100M+ events monthly across 5+ products, with client-side PII masking.",
       "Led incident response for a live botnet attack: analysed logs to identify the attack, then mitigated it with rate limiting and normalized API error responses.",
     ],
     stack: ["\n"],
@@ -137,9 +138,31 @@ export const engineering: Role[] = [
     highlights: [
       "Built an in-house dashboard for employee and analytics data, with strict role-based access control over sensitive records.",
       "Built backend services and REST APIs in Python to process data and integrate in-house ML models into production.",
-      "Implemented Auth0-based identity and access management with MFA, SSO, and token-based authentication",
+      "Implemented Auth0-based identity and access management with MFA, SSO, and token-based authentication.",
     ],
     stack: ["\n"],
+  },
+];
+
+export type Degree = {
+  school: string;
+  degree: string;
+  period: string;
+  details: string[];
+};
+
+export const education: Degree[] = [
+  {
+    school: "KTH Royal Institute of Technology",
+    degree: "MSc Cybersecurity",
+    period: "Aug 2026 — Jun 2028 (expected)",
+    details: ["Courses include Ethical Hacking (EN2720) and Cyber Threat Modelling (EP2791, in progress)."],
+  },
+  {
+    school: "University of Delhi",
+    degree: "BSc (Hons) Computer Science",
+    period: "Nov 2020 — May 2023",
+    details: ["GPA 9.16/10, ranked 2nd in the CS department."],
   },
 ];
 
@@ -515,13 +538,13 @@ export const community: Involvement[] = [
     title: "Open-source contributor",
     period: "Present",
     summary:
-      "Contributed to OWASP projects including [OSHP](https://github.com/OWASP/www-project-secure-headers) and [Noir](https://github.com/owasp-noir/noir), and exploring contributions to projects such as NVIDIA Garak and Agent Memory Guard.",
+      "Contributed to OWASP projects including [OSHP](https://github.com/OWASP/secure-headers-project) and [Noir](https://github.com/owasp-noir/noir), and exploring contributions to projects such as NVIDIA Garak and Agent Memory Guard.",
   },
   {
     title: "Organising team",
     org: "KongligCTF 2026",
     period: "2026",
-    summary: "Part of the organising team for [KongligCTF 2026](https://kongligc.tf/), the first CTF hosted at KTH.",
+    summary: "Part of the organising team for [KongligCTF 2026](https://kongligc.tf/), the first CTF competition hosted by KTH's CTF team.",
   },
   {
     title: "Volunteer",
@@ -537,7 +560,7 @@ export const community: Involvement[] = [
       "Top 5% global [contributor](https://stackoverflow.com/users/15276488/chinz) (1,000+ reputation) in programming and security, reaching 25,000+ developers.",
   },
   {
-    title: "Hackathon particpant, mentor & organiser",
+    title: "Hackathon participant, mentor & organiser",
     org: "",
     period: "2022 — Present",
     summary:
