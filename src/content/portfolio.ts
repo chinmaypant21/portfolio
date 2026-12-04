@@ -114,12 +114,12 @@ export const securityWork: Work[] = [
     ongoing: true,
   },
   {
-    title: "Improving endpoint discovery in OWASP Noir",
+    title: "Improving endpoint detection and safer releases for OWASP Noir",
     summary:
       "Noir maps a codebase's endpoints and inputs so testers know what to attack. I improved its Next.js analysis and built its npm release pipeline.",
     highlights: [
-      "Noir now detects headers and cookies read through constants, such as webhook signature headers, in Next.js, Express, Koa and Hono apps. Previously these inputs were missed entirely.",
-      "Next.js Server Actions are now reported as their own endpoint type, and form-data bodies list each field.",
+      "Added detection of headers and cookies read through constants, such as webhook signature headers, in Next.js, Express, Koa and Hono apps.",
+      "Made Next.js Server Actions show up as their own endpoint type. Before, Noir listed them as POST routes that don't exist.",
       "Found and reported four gaps in Noir's Next.js analysis, and added regression tests that keep commented-out code out of scan results.",
       "Documented 10 previously undocumented GitHub Action inputs.",
       "Built Noir's npm release pipeline, secured against supply-chain attacks. It publishes through Trusted Publishing with signed provenance, and pins each binary's SHA-256 so installs refuse a tampered download.",
